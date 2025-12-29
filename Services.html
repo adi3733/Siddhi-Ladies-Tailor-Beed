@@ -44,11 +44,11 @@
     <!-- Header -->
     <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 md:h-24">
+            <div class="flex items-center justify-between h-16 md:h-24">
                 <!-- Logo -->
                 <a href="#" class="flex items-center gap-3 group">
                     <div
-                        class="w-12 h-12 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 overflow-hidden">
+                        class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 overflow-hidden">
                         <img src="assets/Siddhi_Ladies_Tailor_Logo.png" alt="Siddhi Ladies Tailors"
                             class="w-full h-full object-cover">
                     </div>
@@ -78,6 +78,12 @@
                         <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
                     </a>
 
+                    <!-- Instant Payment Button -->
+                    <button onclick="triggerPayment()"
+                        class="hidden md:flex btn btn-secondary px-4 py-2 gap-2 shadow-lg hover:shadow-xl transition-all">
+                        <i data-lucide="zap" class="w-4 h-4 text-white"></i> <span>Instant Pay</span>
+                    </button>
+
                     <button id="mobile-menu-btn" class="lg:hidden p-2 text-foreground focus:outline-none">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
@@ -93,16 +99,19 @@
                 <a href="Services.html" class="block text-foreground hover:text-primary font-medium">Services</a>
                 <a href="Gallery.html" class="block text-foreground hover:text-primary font-medium">Gallery</a>
                 <a href="Contact_Us.html" class="block text-foreground hover:text-primary font-medium">Contact</a>
-                <div class="pt-4 border-t border-muted/20">
+                <div class="pt-4 border-t border-muted/20 flex flex-col gap-3">
                     <a href="https://wa.me/919284129397" class="btn btn-primary w-full py-3 gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
                     </a>
+                    <button onclick="triggerPayment()" class="btn btn-secondary w-full py-3 gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Instant Pay
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="pt-20 flex-grow">
+    <main class="pt-16 md:pt-20 flex-grow">
         <!-- Hero Section -->
         <section class="py-20 bg-accent relative overflow-hidden">
             <!-- Background Decor -->
@@ -515,6 +524,37 @@
                 </div>
             </div>
 
+            <!-- Instant Payment Row -->
+            <div
+                class="mt-12 py-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-card/50 text-xs uppercase tracking-widest font-bold">Secure Payment:</span>
+                    <div
+                        class="flex items-center gap-4 opacity-80 grayscale hover:grayscale-0 transition-all duration-500">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI"
+                            class="h-5 invert opacity-70">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg" alt="PhonePe"
+                            class="h-4 invert opacity-70">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Pay_Logo_%282020%29.svg"
+                            alt="Google Pay" class="h-4 invert opacity-70">
+                    </div>
+                </div>
+                <button onclick="triggerPayment()"
+                    class="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 px-6 py-3 rounded-full transition-all duration-300">
+                    <div
+                        class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center group-hover:bg-secondary/40 transition-colors">
+                        <i data-lucide="zap" class="w-4 h-4 text-secondary"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase tracking-tighter text-card/50 font-bold leading-none">Quick Tip
+                        </p>
+                        <p class="text-sm font-semibold text-white">Instant Payment</p>
+                    </div>
+                    <i data-lucide="chevron-right"
+                        class="w-4 h-4 text-card/30 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
             <div
                 class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-card/50">
                 <p>&copy; 2024 Siddhi Ladies Tailors. All rights reserved.</p>
@@ -525,6 +565,7 @@
 
 
     <script src="script.js"></script>
+    <script src="payment-popup.js"></script>
     <script>
         lucide.createIcons();
     </script>

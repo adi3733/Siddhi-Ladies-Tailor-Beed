@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Popup Demo | Siddhi Ladies Tailors</title>
+    <!-- Tailwind for the demo page styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdfcf8;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero p-6">
+        <div class="max-w-2xl text-center">
+            <h1 class="text-5xl font-bold font-serif text-[#941F3C] mb-6">Payment Widget Demo</h1>
+            <p class="text-xl text-gray-600 mb-8">
+                The payment panel will now slide in naturally from the bottom right after 4 seconds <b>OR</b> when you
+                scroll down.
+                It feels like a premium "Quick Pay" feature rather than an intrusive popup.
+            </p>
+
+            <div class="mb-12 p-6 bg-white rounded-2xl border border-[#941F3C]/10 shadow-sm inline-block">
+                <p class="text-[#38151d] font-semibold mb-3">Natural Experience:</p>
+                <ul class="text-left text-sm text-gray-600 space-y-2">
+                    <li>✨ <b>Slide-in:</b> Elegant entrance instead of a flash.</li>
+                    <li>⏱️ <b>Smart Timing:</b> Appears when the user is engaged.</li>
+                    <li>🔒 <b>Session Memory:</b> Won't annoy users by appearing on every refresh.</li>
+                    <li>📱 <b>Auto-App Link:</b> Mobile users get redirected automatically.</li>
+                </ul>
+            </div>
+
+            <div class="block">
+                <a href="index.html"
+                    class="text-[#941F3C] font-semibold hover:underline flex items-center justify-center gap-2">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the Payment Popup Module -->
+    <script src="payment-popup.js"></script>
+
+</body>
+
+</html>
