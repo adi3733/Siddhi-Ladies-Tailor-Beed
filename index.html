@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Siddhi Ladies Tailors Beed - Premium custom tailoring for women. Specialists in Blouses, Bridal wear, and Salwar Suits.">
+    <title>Siddhi Ladies Tailors | Premium Boutique</title>
+    <link rel="icon" type="image/png" href="assets/Siddhi_Ladies_Tailor_Favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FDFCF8',
+                        foreground: '#38151D',
+                        primary: '#941F3C',
+                        'primary-foreground': '#FDFCF8',
+                        secondary: '#CC9933',
+                        'secondary-foreground': '#38151D',
+                        card: '#FFFCF5',
+                        muted: '#8C757B',
+                        accent: '#F8F5F0',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-background text-foreground antialiased">
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 overflow-hidden">
+                        <img src="assets/Siddhi_Ladies_Tailor_Logo.png" alt="Siddhi Ladies Tailors"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-heading text-xl font-bold">Siddhi Ladies Tailors</h1>
+                        <p class="text-xs text-muted">Premium Tailoring Since 2004</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="About_Us.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">About</a>
+                    <a href="Services.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Services</a>
+                    <a href="Gallery.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Gallery</a>
+                    <a href="Contact_Us.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/919284129397" target="_blank"
+                        class="hidden md:flex btn btn-primary px-4 py-2 gap-2 shadow-lg hover:shadow-xl transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </a>
+
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 text-foreground focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-card border-t border-secondary/20 absolute w-full left-0">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-foreground hover:text-primary font-medium">Home</a>
+                <a href="About_Us.html" class="block text-foreground hover:text-primary font-medium">About</a>
+                <a href="Services.html" class="block text-foreground hover:text-primary font-medium">Services</a>
+                <a href="Gallery.html" class="block text-foreground hover:text-primary font-medium">Gallery</a>
+                <a href="Contact_Us.html" class="block text-foreground hover:text-primary font-medium">Contact</a>
+                <div class="pt-4 border-t border-muted/20">
+                    <a href="https://wa.me/919284129397" class="btn btn-primary w-full py-3 gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/hero-image.jpg" alt="Tailoring Background"
+                class="w-full h-full object-cover object-top opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-2xl fade-in-section">
+                <!-- Badge -->
+                <div
+                    class="inline-flex items-center gap-2 bg-secondary/10 backdrop-blur-sm border border-secondary/30 rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-secondary"></i>
+                    <span class="text-secondary-foreground text-sm font-medium">Premium Ladies Tailoring</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-heading text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight">
+                    Perfect Fit.<br>
+                    <span class="text-primary">Timeless Elegance.</span><br>
+                    Crafted with Love.
+                </h1>
+
+                <!-- Subhead -->
+                <p class="text-muted text-lg md:text-xl mb-8 leading-relaxed">
+                    Experience the art of perfect tailoring at Siddhi Ladies Tailors. From elegant blouses to stunning
+                    bridal wear, we craft each piece with precision and passion.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <a href="Contact_Us.html"
+                        class="btn btn-secondary px-8 py-4 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                        Book Stitching
+                    </a>
+                    <a href="#services"
+                        class="btn btn-outline border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-4 text-lg">
+                        View Designs
+                    </a>
+                </div>
+
+                <!-- Highlights -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-secondary"></i>
+                        <span class="text-sm font-medium text-foreground">20+ Years Exp</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="scissors" class="w-5 h-5 text-secondary"></i>
+                        <span class="text-sm font-medium text-foreground">Custom Fit</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="heart" class="w-5 h-5 text-secondary"></i>
+                        <span class="text-sm font-medium text-foreground">Handcrafted</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="truck" class="w-5 h-5 text-secondary"></i>
+                        <span class="text-sm font-medium text-foreground">Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-section">
+                <span class="text-primary font-medium tracking-wide uppercase text-sm">Our Expertise</span>
+                <h2 class="font-heading text-4xl font-bold mt-2 mb-4">Tailoring Services That Define <span
+                        class="text-primary">Elegance</span></h2>
+                <div class="h-1 w-20 bg-secondary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Card 1 -->
+                <div
+                    class="glass-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col sm:flex-row h-full fade-in-section delay-100">
+                    <div class="sm:w-2/5 relative overflow-hidden h-64 sm:h-auto">
+                        <img src="assets/blouse-design.jpg" alt="Blouse"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="sm:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading text-2xl font-bold mb-3 text-primary">Blouse Stitching</h3>
+                            <p class="text-muted text-sm mb-4">From regular everyday blouses to designer and bridal
+                                pieces with intricate embroidery work.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Designer</span>
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Bridal</span>
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Regular</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 text-sm font-medium">
+                            <span class="flex items-center gap-1 text-muted"><i data-lucide="clock" class="w-3 h-3"></i>
+                                3-7 Days</span>
+                            <a href="Contact_Us.html"
+                                class="text-primary flex items-center gap-1 hover:gap-2 transition-all">Enquire <i
+                                    data-lucide="arrow-right" class="w-3 h-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="glass-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col sm:flex-row h-full fade-in-section delay-200">
+                    <div class="sm:w-2/5 relative overflow-hidden h-64 sm:h-auto">
+                        <img src="assets/salwar-suit.jpg" alt="Salwar"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="sm:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading text-2xl font-bold mb-3 text-primary">Salwar Suits</h3>
+                            <p class="text-muted text-sm mb-4">Perfectly fitted salwar suits with elegant finishing,
+                                from simple daily wear to festive occasions.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Anarkali</span>
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Punjabi</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 text-sm font-medium">
+                            <span class="flex items-center gap-1 text-muted"><i data-lucide="clock" class="w-3 h-3"></i>
+                                5-7 Days</span>
+                            <a href="Contact_Us.html"
+                                class="text-primary flex items-center gap-1 hover:gap-2 transition-all">Enquire <i
+                                    data-lucide="arrow-right" class="w-3 h-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="glass-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col sm:flex-row h-full fade-in-section delay-300">
+                    <div class="sm:w-2/5 relative overflow-hidden h-64 sm:h-auto">
+                        <img src="assets/kurti-design.jpg" alt="Kurti"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="sm:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading text-2xl font-bold mb-3 text-primary">Kurti Stitching</h3>
+                            <p class="text-muted text-sm mb-4">Comfortable and stylish kurtis for everyday wear, crafted
+                                to complement your personality.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Straight</span>
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">A-Line</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 text-sm font-medium">
+                            <span class="flex items-center gap-1 text-muted"><i data-lucide="clock" class="w-3 h-3"></i>
+                                2-4 Days</span>
+                            <a href="Contact_Us.html"
+                                class="text-primary flex items-center gap-1 hover:gap-2 transition-all">Enquire <i
+                                    data-lucide="arrow-right" class="w-3 h-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="glass-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col sm:flex-row h-full fade-in-section delay-400">
+                    <div class="sm:w-2/5 relative overflow-hidden h-64 sm:h-auto">
+                        <img src="assets/bridal-wear.jpg" alt="Bridal"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="sm:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading text-2xl font-bold mb-3 text-primary">Bridal Wear</h3>
+                            <p class="text-muted text-sm mb-4">Make your special day unforgettable with our exquisite
+                                bridal lehengas and wedding attire.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Lehenga</span>
+                                <span
+                                    class="text-xs bg-white border border-secondary/20 px-2 py-1 rounded-md text-secondary-foreground">Heavy
+                                    Work</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 text-sm font-medium">
+                            <span class="flex items-center gap-1 text-muted"><i data-lucide="clock" class="w-3 h-3"></i>
+                                15-20 Days</span>
+                            <a href="Contact_Us.html"
+                                class="text-primary flex items-center gap-1 hover:gap-2 transition-all">Enquire <i
+                                    data-lucide="arrow-right" class="w-3 h-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Services Banner -->
+            <div class="bg-white rounded-2xl p-10 border border-secondary/20 shadow-sm fade-in-section">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 text-secondary font-medium">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span>Special Requests?</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-2">Alterations & Bulk Orders</h3>
+                        <p class="text-muted">We accept bulk orders for wedding groups and provide express alteration
+                            services.</p>
+                    </div>
+                    <a href="Contact_Us.html" class="btn btn-primary px-8 py-3">Get Custom Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Divider -->
+    <div class="py-16 bg-primary text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <i data-lucide="quote" class="w-10 h-10 mx-auto mb-6 text-secondary opacity-80"></i>
+            <p class="font-heading text-2xl md:text-4xl italic leading-relaxed">
+                "Fashion is about dressing according to what's fashionable. Style is more about being yourself."
+            </p>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-section">
+                <span class="text-secondary font-medium tracking-wide">Testimonials</span>
+                <h2 class="font-heading text-4xl font-bold mt-2 mb-4">Happy Customers</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary fade-in-section delay-100">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-muted italic mb-6">"Siddhi Tailors made my wedding blouse absolutely perfect! The
+                        fitting was flawless and the embroidery work was stunning."</p>
+                    <div>
+                        <h5 class="font-bold text-foreground">Priya Sharma</h5>
+                        <span class="text-xs text-muted">Beed, Maharashtra</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary fade-in-section delay-200">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-muted italic mb-6">"I send my fabric from Pune because no one matches their quality.
+                        The courier service is excellent!"</p>
+                    <div>
+                        <h5 class="font-bold text-foreground">Rekha Deshmukh</h5>
+                        <span class="text-xs text-muted">Pune</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary fade-in-section delay-300">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-muted italic mb-6">"They truly understand women's fashion. Simple kurtis or heavy
+                        lehengas, the fit is always consistent."</p>
+                    <div>
+                        <h5 class="font-bold text-foreground">Anjali Kulkarni</h5>
+                        <span class="text-xs text-muted">Aurangabad</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-card pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center overflow-hidden">
+                            <img src="assets/Siddhi_Ladies_Tailor_Logo.png" alt="Siddhi Ladies Tailors"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading text-xl font-bold">Siddhi Ladies Tailors</h3>
+                    </div>
+                    <p class="text-card/70 text-sm leading-relaxed mb-6">
+                        Crafting perfect fits with love and precision for over 20 years. Your trusted tailoring partner.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com" target="_blank"
+                            class="p-2 bg-white/10 rounded-full hover:bg-secondary transition-colors"><i
+                                data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="https://wa.me/919284129397" target="_blank"
+                            class="p-2 bg-white/10 rounded-full hover:bg-secondary transition-colors"><i
+                                data-lucide="message-circle" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-card/70">
+                        <li><a href="index.html" class="hover:text-secondary">Home</a></li>
+                        <li><a href="About_Us.html" class="hover:text-secondary">About Us</a></li>
+                        <li><a href="Services.html" class="hover:text-secondary">Services</a></li>
+                        <li><a href="Contact_Us.html" class="hover:text-secondary">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Services</h4>
+                    <ul class="space-y-3 text-sm text-card/70">
+                        <li>Blouse Stitching</li>
+                        <li>Bridal Wear</li>
+                        <li>Salwar Suits</li>
+                        <li>Alterations</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm text-card/70">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-secondary mt-1"></i>
+                            <span>Shop number 2 siddhi Ladies Tailor begai sankul,<br>Pangri Rd, Shahunagar, Beed,
+                                Maharashtra 431122</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-secondary"></i>
+                            <span>+919284129397</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-secondary"></i>
+                            <span>sumitraghayal123@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-card/50">
+                <p>&copy; 2024 Siddhi Ladies Tailors. All rights reserved.</p>
+                <p>Designed with ❤️ By Aditya R Ghayal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

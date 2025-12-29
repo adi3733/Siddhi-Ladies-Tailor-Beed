@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Siddhi Ladies Tailors</title>
+    <link rel="icon" type="image/png" href="assets/Siddhi_Ladies_Tailor_Favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FDFCF8',
+                        foreground: '#38151D',
+                        primary: '#941F3C',
+                        'primary-foreground': '#FDFCF8',
+                        secondary: '#CC9933',
+                        'secondary-foreground': '#38151D',
+                        card: '#FFFCF5',
+                        muted: '#8C757B',
+                        accent: '#F8F5F0',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Simple Modal Transitions */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground antialiased flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 overflow-hidden">
+                        <img src="assets/Siddhi_Ladies_Tailor_Logo.png" alt="Siddhi Ladies Tailors"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-heading text-xl font-bold">Siddhi Ladies Tailors</h1>
+                        <p class="text-xs text-muted">Premium Tailoring Since 2004</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="About_Us.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">About</a>
+                    <a href="Services.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Services</a>
+                    <a href="Gallery.html" class="text-primary font-bold transition-colors">Gallery</a>
+                    <a href="Contact_Us.html"
+                        class="text-foreground hover:text-primary transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/919284129397" target="_blank"
+                        class="hidden md:flex btn btn-primary px-4 py-2 gap-2 shadow-lg hover:shadow-xl transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </a>
+
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 text-foreground focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-card border-t border-secondary/20 absolute w-full left-0">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-foreground hover:text-primary font-medium">Home</a>
+                <a href="About_Us.html" class="block text-foreground hover:text-primary font-medium">About</a>
+                <a href="Services.html" class="block text-foreground hover:text-primary font-medium">Services</a>
+                <a href="Gallery.html" class="block text-foreground hover:text-primary font-medium">Gallery</a>
+                <a href="Contact_Us.html" class="block text-foreground hover:text-primary font-medium">Contact</a>
+                <div class="pt-4 border-t border-muted/20">
+                    <a href="https://wa.me/919284129397" class="btn btn-primary w-full py-3 gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20 flex-grow">
+        <!-- Hero Section -->
+        <section class="py-20 bg-accent relative overflow-hidden">
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center fade-in-section">
+                    <span class="inline-block text-primary font-medium mb-4 tracking-wider uppercase text-sm">Our
+                        Work</span>
+                    <h1 class="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">
+                        Design <span class="text-primary">Gallery</span>
+                    </h1>
+                    <p class="text-muted text-lg leading-relaxed max-w-2xl mx-auto">
+                        Explore our collection of beautifully crafted garments. Each piece represents our commitment to
+                        excellence and attention to detail.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="py-8 bg-card border-b border-gray-200 sticky top-20 z-40 shadow-sm">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-3" id="gallery-filters">
+                    <button
+                        class="filter-btn active px-6 py-2 rounded-full font-medium transition-all duration-300 bg-primary text-white"
+                        data-filter="all">All</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full font-medium transition-all duration-300 bg-accent text-foreground hover:bg-primary/10"
+                        data-filter="blouse">Blouse Designs</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full font-medium transition-all duration-300 bg-accent text-foreground hover:bg-primary/10"
+                        data-filter="bridal">Bridal Wear</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full font-medium transition-all duration-300 bg-accent text-foreground hover:bg-primary/10"
+                        data-filter="daily">Daily Wear</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full font-medium transition-all duration-300 bg-accent text-foreground hover:bg-primary/10"
+                        data-filter="party">Party Wear</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="py-16 bg-card">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-grid">
+
+                    <!-- 1. Bridal - Royal Lehenga (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="bridal" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/bridal-wear.jpg" alt="Royal Bridal Lehenga"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Bridal Wear</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Royal Bridal Lehenga</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Blouse - Embroidered (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="blouse" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/blouse-design.jpg" alt="Designer Embroidered Blouse"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Blouse Designs</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Designer Embroidered Blouse
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Party - Festive Price (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="party" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/party-wear.jpg" alt="Festive Maroon Lehenga"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Party Wear</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Festive Maroon Lehenga</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Daily - Pink Anarkali (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="daily" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/salwar-suit.jpg" alt="Elegant Pink Anarkali"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Daily Wear</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Elegant Pink Anarkali</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Bridal - Signature Collection (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="bridal" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/hero-image.jpg" alt="Signature Bridal Collection"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Bridal Wear</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Signature Bridal Collection
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Daily - Casual Kurti (Original) -->
+                    <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer"
+                        data-category="daily" onclick="openModal(this)">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img src="assets/kurti-design.jpg" alt="Casual Printed Kurti"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-secondary text-sm font-medium">Daily Wear</span>
+                                <h3 class="text-white font-heading text-lg font-semibold">Casual Printed Kurti</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Blouse Designs</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Golden Silk Blouse</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Party - Evening Gown -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" data-category="party"
+                onclick="openModal(this)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="assets/party-wear.jpg" alt="Evening Reception Gown"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Party Wear</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Evening Reception Gown</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Daily - Palazzo Set -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" data-category="daily"
+                onclick="openModal(this)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="assets/salwar-suit.jpg" alt="Cotton Palazzo Set"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Daily Wear</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Cotton Palazzo Set</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Bridal - Reception Series -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" data-category="bridal"
+                onclick="openModal(this)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="assets/hero-image.jpg" alt="Wedding Reception Series"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Bridal Wear</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Wedding Reception Series</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Daily - Office Tunic -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" data-category="daily"
+                onclick="openModal(this)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="assets/kurti-design.jpg" alt="Office Wear Tunic"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Daily Wear</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Office Wear Tunic</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. Blouse - Velvet -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" data-category="blouse"
+                onclick="openModal(this)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="assets/blouse-design.jpg" alt="Modern Velvet Blouse"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-secondary text-sm font-medium">Blouse Designs</span>
+                        <h3 class="text-white font-heading text-lg font-semibold">Modern Velvet Blouse</h3>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-background text-center">
+            <div class="container mx-auto px-4 max-w-3xl fade-in-section">
+                <h2 class="font-heading text-3xl font-bold text-foreground mb-6">Inspired by our Designs?</h2>
+                <p class="text-muted text-lg mb-8">
+                    Let's create something beautiful just for you.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="Contact_Us.html"
+                        class="btn btn-primary px-8 py-4 text-lg shadow-lg hover:shadow-xl transition-all">
+                        Book Your Stitch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-card pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center overflow-hidden">
+                            <img src="assets/Siddhi_Ladies_Tailor_Logo.png" alt="Siddhi Ladies Tailors"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading text-xl font-bold">Siddhi Ladies Tailors</h3>
+                    </div>
+                    <p class="text-card/70 text-sm leading-relaxed mb-6">
+                        Crafting perfect fits with love and precision for over 20 years. Your trusted tailoring partner.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com" target="_blank"
+                            class="p-2 bg-white/10 rounded-full hover:bg-secondary transition-colors"><i
+                                data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="https://wa.me/919284129397" target="_blank"
+                            class="p-2 bg-white/10 rounded-full hover:bg-secondary transition-colors"><i
+                                data-lucide="message-circle" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-card/70">
+                        <li><a href="index.html" class="hover:text-secondary">Home</a></li>
+                        <li><a href="About_Us.html" class="hover:text-secondary">About Us</a></li>
+                        <li><a href="Services.html" class="hover:text-secondary">Services</a></li>
+                        <li><a href="Contact_Us.html" class="hover:text-secondary">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Services</h4>
+                    <ul class="space-y-3 text-sm text-card/70">
+                        <li>Blouse Stitching</li>
+                        <li>Bridal Wear</li>
+                        <li>Salwar Suits</li>
+                        <li>Alterations</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm text-card/70">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-secondary mt-1"></i>
+                            <span>Shop number 2 siddhi Ladies Tailor begai sankul,<br>Pangri Rd, Shahunagar, Beed,
+                                Maharashtra 431122</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-secondary"></i>
+                            <span>+91 92841 29397</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-secondary"></i>
+                            <span>info@siddhitailors.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-card/50">
+                <p>&copy; 2024 Siddhi Ladies Tailors. All rights reserved.</p>
+                <p>Designed with ❤️ By Aditya R Ghayal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal/LightBox -->
+    <div id="imageModal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-white hover:text-secondary transition-colors">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="relative max-w-4xl w-full">
+            <img id="modalImage" src="" alt="Full view"
+                class="w-full rounded-lg shadow-2xl max-h-[85vh] object-contain mx-auto">
+            <h3 id="modalTitle" class="text-white text-center mt-4 font-heading text-2xl font-bold"></h3>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Filtering Logic
+        const filters = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filters.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-accent', 'text-foreground');
+                });
+                // Add active class to clicked
+                btn.classList.remove('bg-accent', 'text-foreground');
+                btn.classList.add('bg-primary', 'text-white');
+
+                const category = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+
+        function openModal(element) {
+            const img = element.querySelector('img');
+            const title = element.querySelector('h3').innerText;
+
+            modalImg.src = img.src;
+            modalTitle.innerText = title;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Close on clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+
+</html>
